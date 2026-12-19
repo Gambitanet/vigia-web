@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VIGIA — Tu móvil viejo como cámara de seguridad</title>
+  <meta name="description" content="VIGIA convierte un Android viejo en una cámara que graba clips cuando detecta movimiento y los envía a tus Mensajes guardados de Telegram. Sin servidores de vídeo.">
+  <link rel="canonical" href="https://gambitanet.github.io/vigia-web/">
+  <meta name="theme-color" content="#060b11">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/estilo.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="VIGIA">
+  <meta property="og:title" content="VIGIA — Tu móvil viejo como cámara de seguridad">
+  <meta property="og:description" content="Graba clips cuando detecta movimiento y recíbelos en tu Telegram. Tus vídeos no pasan por servidores de VIGIA.">
+  <meta property="og:url" content="https://gambitanet.github.io/vigia-web/">
+  <meta property="og:image" content="https://gambitanet.github.io/vigia-web/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path d="M21.5 3.5L2.8 10.7c-.9.3-.9 1.5 0 1.8l4.6 1.5 1.8 5.4c.3.9 1.5.9 1.8 0l1.7-4.4 4.7 3.4c.7.5 1.7.1 1.9-.7l3.1-13c.2-.9-.7-1.7-1.9-1.2z"/><path d="M7.4 14l11.4-8.6"/></symbol>
+    <symbol id="i-motion" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8M12 18v4"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 00-3 3v7a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></symbol>
+    <symbol id="i-stamp" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7V5z"/></symbol>
+  </svg>
+
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <a class="marca" href="index.html" aria-label="VIGIA, inicio">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="marca-a" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#a8e0ff"/><stop offset="1" stop-color="#2f7fc4"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="#0b1a27"/>
+          <circle cx="32" cy="32" r="17" fill="none" stroke="url(#marca-a)" stroke-width="3.5"/>
+          <circle cx="32" cy="32" r="7.5" fill="#ffc857"/>
+          <path d="M32 7v7M32 50v7M7 32h7M50 32h7" stroke="url(#marca-a)" stroke-width="2.6" stroke-linecap="round" opacity=".75"/>
+        </svg>
+        <span>VIGIA</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#pantallas">La app</a>
+        <a href="#preguntas">Preguntas</a>
+        <a class="boton boton--pequeno" href="privacidad.html">Privacidad</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="portada">
+      <div class="contenedor rejilla-portada">
+        <div>
+          <span class="kicker"><b>VIGIA</b> Vigilancia sin nube</span>
+          <h1 class="hero-titulo">Tu móvil viejo.<br>Tu cámara.<br><span class="degradado">Tu Telegram.</span></h1>
+          <p class="hero-entrada">
+            Dale una segunda vida a ese Android que ya no usas. VIGIA graba un clip cuando detecta
+            movimiento y lo envía a tus <strong>Mensajes guardados de Telegram</strong>. Sin servidores
+            de vídeo, sin cuentas nuevas y sin que tus grabaciones salgan de tu cuenta.
+          </p>
+          <div class="acciones">
+            <a class="boton" href="#como-funciona">
+              Ver cómo funciona
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="boton boton--fantasma" href="privacidad.html">Leer la política de privacidad</a>
+          </div>
+          <div class="hero-meta">
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg>Android 8 o superior</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg>Sin cuentas nuevas</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg>Sin anuncios en esta versión</span>
+          </div>
+        </div>
+
+        <div class="escenario">
+          <div class="telefono telefono--hero">
+            <picture>
+              <source srcset="assets/capturas/camara.webp" type="image/webp">
+              <img src="assets/capturas/camara.png" width="1170" height="2532" alt="Pantalla de vigilancia de VIGIA: vista de la cámara, aviso de movimiento y botón Pausar vigilancia." fetchpriority="high">
+            </picture>
+          </div>
+          <div class="tarjeta-flotante tarjeta-flotante--tg">
+            <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-telegram"/></svg></span>
+            <span>
+              <strong>Clip enviado</strong>
+              <small>Mensajes guardados · 12:05</small>
+            </span>
+          </div>
+          <div class="tarjeta-flotante tarjeta-flotante--priv">
+            <span class="icono icono--ambar"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <span>
+              <strong>0 clips en la nube</strong>
+              <small>Directos a tu Telegram</small>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="franja" aria-label="Lo importante">
+      <div class="contenedor">
+        <ul class="franja-lista">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>
+            <span><strong>Sin servidores de vídeo</strong>Las grabaciones no pasan por VIGIA.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-motion"/></svg>
+            <span><strong>Graba lo que importa</strong>Movimiento, clips de 5 a 20 s y audio opcional.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg>
+            <span><strong>Con lo que ya tienes</strong>Un Android viejo, su cargador y Telegram.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="seccion" id="como-funciona">
+      <div class="contenedor">
+        <div class="cabecera-seccion">
+          <span class="sobretitulo">Cómo funciona</span>
+          <h2>Tres pasos. Y el móvil se queda vigilando.</h2>
+          <p>No necesitas comprar una cámara ni contratar un servicio. Aprovecha un Android que ya
+            tengas y tu propia cuenta de Telegram como almacenamiento privado.</p>
+        </div>
+        <div class="pasos">
+          <article class="paso">
+            <span class="paso-numero">01</span>
+            <h3>Conecta tu Telegram</h3>
+            <p>Inicia sesión con tu número, como en la app de Telegram. VIGIA usa tu cuenta: no crea
+              una nueva ni un bot de terceros.</p>
+          </article>
+          <article class="paso">
+            <span class="paso-numero">02</span>
+            <h3>Apunta y enchufa</h3>
+            <p>Elige lente, calidad y duración. Inicia la vigilancia y apaga la pantalla: sigue activa
+              con un aviso permanente de Android.</p>
+          </article>
+          <article class="paso">
+            <span class="paso-numero">03</span>
+            <h3>Recibe el clip</h3>
+            <p>Cuando hay movimiento, graba un clip y lo envía a tus Mensajes guardados. Solo tú tienes
+              acceso a ese chat.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion--linea" id="funciones">
+      <div class="contenedor">
+        <div class="cabecera-seccion">
+          <span class="sobretitulo">Funciones</span>
+          <h2>Lo justo para vigilar. Sin ruido.</h2>
+          <p>VIGIA no graba las 24 horas: graba cuando hay algo que ver. Eso ahorra batería, espacio
+            y mensajes en tu chat.</p>
+        </div>
+        <div class="rejilla-funciones">
+          <article class="funcion">
+            <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-motion"/></svg></span>
+            <h3>Detección de movimiento</h3>
+            <p>Analiza una imagen reducida de la cámara y solo graba cuando detecta cambios. Ajusta la
+              sensibilidad a tu entorno.</p>
+          </article>
+          <article class="funcion">
+            <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <h3>Clips de 5 a 20 segundos</h3>
+            <p>Elige cuánto dura cada grabación y cuánto espera antes del siguiente aviso para no
+              llenar el chat.</p>
+          </article>
+          <article class="funcion">
+            <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-screen"/></svg></span>
+            <h3>480p u 720p</h3>
+            <p>Calidad adaptada a la memoria del móvil. En equipos modestos, 480p mantiene la
+              vigilancia estable.</p>
+          </article>
+          <article class="funcion">
+            <span class="icono icono--ambar"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mic"/></svg></span>
+            <h3>Audio opcional</h3>
+            <p>El clip incluye sonido si lo permites y lo dejas activado. Sin permiso de micrófono,
+              VIGIA graba solo vídeo.</p>
+          </article>
+          <article class="funcion">
+            <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-camera"/></svg></span>
+            <h3>En segundo plano</h3>
+            <p>La vigilancia continúa con la pantalla apagada gracias a un servicio en primer plano
+              con notificación visible.</p>
+          </article>
+          <article class="funcion">
+            <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-stamp"/></svg></span>
+            <h3>Marca de agua</h3>
+            <p>Cada clip lleva la fecha y la hora grabadas en la imagen, para saber siempre cuándo
+              ocurrió.</p>
+          </article>
+        </div>
+        <p style="margin-top:28px;color:var(--ink-3);font-size:.88rem;max-width:70ch">
+          El cifrado adicional AES-256-GCM con clave en Android Keystore está en preparación. La
+          <a href="privacidad.html">política de privacidad</a> explica el estado actual del cifrado y
+          del tratamiento de datos.
+        </p>
+      </div>
+    </section>
+
+    <section class="seccion seccion--linea" id="pantallas">
+      <div class="contenedor">
+        <div class="cabecera-seccion">
+          <span class="sobretitulo">La app</span>
+          <h2>Tres pantallas. Todo el control.</h2>
+          <p>Una app ligera para el móvil que vigila, una lista clara de lo que ha pasado y el clip
+            final en tu Telegram. Nada más.</p>
+        </div>
+        <div class="muestrario">
+          <figure class="muestra">
+            <div class="telefono">
+              <picture>
+                <source srcset="assets/capturas/eventos.webp" type="image/webp">
+                <img src="assets/capturas/eventos.png" width="1170" height="2532" alt="Pantalla de Eventos de VIGIA con clips enviados a Telegram y uno pendiente de envío." loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <figcaption class="muestra-pie">Eventos</figcaption>
+          </figure>
+          <figure class="muestra">
+            <div class="telefono">
+              <picture>
+                <source srcset="assets/capturas/telegram.webp" type="image/webp">
+                <img src="assets/capturas/telegram.png" width="1170" height="2532" alt="Chat de Mensajes guardados de Telegram con dos clips de vídeo enviados por VIGIA." loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <figcaption class="muestra-pie">Tu Telegram</figcaption>
+          </figure>
+          <figure class="muestra">
+            <div class="telefono">
+              <picture>
+                <source srcset="assets/capturas/ajustes.webp" type="image/webp">
+                <img src="assets/capturas/ajustes.png" width="1170" height="2532" alt="Pantalla de Ajustes de VIGIA con lente, calidad, duración del clip, audio y Telegram." loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <figcaption class="muestra-pie">Ajustes</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion--linea" id="privacidad">
+      <div class="contenedor">
+        <div class="panel-privacidad">
+          <div>
+            <span class="sobretitulo">Privacidad por diseño</span>
+            <h2>El vídeo no pasa por nosotros. Punto.</h2>
+            <p>VIGIA no tiene servidores donde se almacenen tus grabaciones. El backend solo comprueba
+              que la app es auténtica y gestiona el plan; nunca recibe vídeo ni tu sesión de Telegram.</p>
+            <ul class="lista-ticks">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Los clips van de tu móvil a tu Telegram con TLS.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>La copia temporal se guarda en la carpeta privada de la app y se borra al confirmar el envío.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Sin cuentas nuevas en VIGIA, sin anuncios en esta versión y sin rastreadores.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>La vista de cámara bloquea las capturas de pantalla.</li>
+            </ul>
+            <a class="boton boton--azul" href="privacidad.html">Leer la política de privacidad completa</a>
+          </div>
+          <div class="diagrama" aria-label="Diagrama: el clip va del móvil a tu Telegram sin pasar por servidores de VIGIA">
+            <div class="nodo">
+              <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-camera"/></svg></span>
+              <div><strong>Tu móvil</strong><small>Graba, detecta movimiento y envía</small></div>
+            </div>
+            <div class="conector"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>TLS · directo a tu cuenta</div>
+            <div class="nodo">
+              <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-telegram"/></svg></span>
+              <div><strong>Tu Telegram</strong><small>Mensajes guardados · solo tú</small></div>
+            </div>
+            <div class="conector"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>VIGIA no interviene</div>
+            <div class="nodo nodo--tenue">
+              <span class="icono icono--tachado"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg></span>
+              <div><strong>Servidores de VIGIA</strong><small>0 clips · solo integridad y plan</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cifras" aria-label="VIGIA en cifras">
+      <div class="cifra"><strong>0</strong><span>clips en servidores</span></div>
+      <div class="cifra"><strong>5–20 s</strong><span>duración del clip</span></div>
+      <div class="cifra"><strong>480/720p</strong><span>calidad de vídeo</span></div>
+      <div class="cifra"><strong>8+</strong><span>Android mínimo</span></div>
+    </section>
+
+    <section class="seccion" id="preguntas">
+      <div class="contenedor">
+        <div class="cabecera-seccion">
+          <span class="sobretitulo">Preguntas frecuentes</span>
+          <h2>Lo que conviene saber antes de usarla.</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>¿Necesito una cuenta de Telegram?</summary>
+            <p>Sí. VIGIA usa tu propia cuenta de Telegram como almacenamiento y no crea cuentas
+              propias. Para iniciar sesión necesitas el número de teléfono y el código de
+              confirmación; si tienes verificación en dos pasos, también tu contraseña.</p>
+          </details>
+          <details>
+            <summary>¿Dónde se guardan los vídeos?</summary>
+            <p>En tus Mensajes guardados de Telegram. VIGIA mantiene una copia temporal en la carpeta
+              privada de la app mientras el clip está pendiente de envío y la borra al confirmarse.
+              El contenido que ya está en Telegram se rige por la política de privacidad de Telegram.</p>
+          </details>
+          <details>
+            <summary>¿VIGIA puede ver mis grabaciones?</summary>
+            <p>No. Los clips no se envían a servidores de VIGIA. El backend solo recibe datos técnicos
+              de verificación (como el resultado de Play Integrity), el estado de la compra si
+              contratas Pro y un identificador de instalación. Nunca recibe vídeo, audio ni tu sesión
+              de Telegram.</p>
+          </details>
+          <details>
+            <summary>¿Están cifrados los clips?</summary>
+            <p>La versión actual envía los clips a Telegram con TLS, sin un cifrado adicional de
+              extremo a extremo. Hay un modo AES-256-GCM con clave en Android Keystore en preparación;
+              cuando esté disponible se explicará en la app y en la política de privacidad. Mientras
+              no se active, un clip puede reproducirse desde la app de Telegram.</p>
+          </details>
+          <details>
+            <summary>¿Graba audio siempre?</summary>
+            <p>El audio está activado por defecto, pero puedes desactivarlo en Ajustes. Android pedirá
+              permiso de micrófono; si no lo concedes, VIGIA graba solo vídeo. Grabar a otras personas
+              puede requerir su consentimiento.</p>
+          </details>
+          <details>
+            <summary>¿Qué pasa si se va el internet?</summary>
+            <p>El clip se queda en la cola local y VIGIA reintenta el envío cuando vuelve la conexión.
+              Los clips pendientes no se suben a ningún otro sitio.</p>
+          </details>
+          <details>
+            <summary>¿Hay anuncios o suscripción?</summary>
+            <p>La versión actual no muestra anuncios. VIGIA se publicará con una versión gratuita. Si
+              en el futuro se añaden anuncios o una suscripción Pro, se avisará dentro de la app y se
+              actualizará la política de privacidad antes de activarlos.</p>
+          </details>
+          <details>
+            <summary>¿Puedo usar el móvil para otras cosas mientras vigila?</summary>
+            <p>Está pensada para quedarse fijo, enchufado y con la pantalla apagada. La cámara queda
+              ocupada por el servicio de vigilancia, así que no podrás hacer fotos o vídeos con ella
+              al mismo tiempo.</p>
+          </details>
+          <details>
+            <summary>¿Es legal grabar a otras personas?</summary>
+            <p>Depende del país y de la situación. Grabar en zonas privadas de terceros o captar su
+              voz puede requerir su consentimiento. VIGIA muestra un aviso, pero la responsabilidad de
+              cumplir la ley es de quien usa la app.</p>
+          </details>
+          <details>
+            <summary>¿Cómo borro mis datos?</summary>
+            <p>Puedes borrar los datos de la app desde Ajustes de Android o desinstalarla. Los clips
+              ya enviados se borran desde Telegram. Para los datos técnicos del backend hay una guía
+              en <a href="borrado.html">Borrado de datos</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cierre">
+      <div class="contenedor">
+        <div class="cierre-caja">
+          <h2>Dale una segunda vida a ese móvil.</h2>
+          <p>VIGIA estará disponible próximamente en Google Play. Mientras tanto, puedes leer cómo
+            trata tus datos, qué permisos utiliza y cómo borrarlos.</p>
+          <div class="acciones">
+            <span class="insignia-store">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.4.3-.6.7-.6 1.3v16.8c0 .6.2 1 .6 1.3l.1.1 9.4-9.4v-.2L3.7 2.4l-.1-.1z" opacity=".9"/><path d="M16.3 15.5l-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.2c1.1.6 1.1 1.6 0 2.2l-3.8 2.1h-.1z" opacity=".75"/><path d="M16.4 15.4L13.1 12 3.6 21.7c.4.4 1 .4 1.6.1l11.2-6.4" opacity=".6"/><path d="M16.4 8.6L5.2 2.2c-.6-.3-1.2-.3-1.6.1L13.1 12l3.3-3.4z" opacity=".95"/></svg>
+              <span><small>Próximamente en</small><strong>Google Play</strong></span>
+            </span>
+            <a class="boton boton--fantasma" href="privacidad.html">Política de privacidad</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie-rejilla">
+        <div class="pie-marca">
+          <a class="marca" href="index.html" aria-label="VIGIA, inicio">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <defs>
+                <linearGradient id="marca-b" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#a8e0ff"/><stop offset="1" stop-color="#2f7fc4"/>
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" rx="16" fill="#0b1a27"/>
+              <circle cx="32" cy="32" r="17" fill="none" stroke="url(#marca-b)" stroke-width="3.5"/>
+              <circle cx="32" cy="32" r="7.5" fill="#ffc857"/>
+              <path d="M32 7v7M32 50v7M7 32h7M50 32h7" stroke="url(#marca-b)" stroke-width="2.6" stroke-linecap="round" opacity=".75"/>
+            </svg>
+            <span>VIGIA</span>
+          </a>
+          <p>Videovigilancia casera con un móvil Android y tu cuenta de Telegram.</p>
+        </div>
+        <div>
+          <h3>Producto</h3>
+          <ul>
+            <li><a href="#como-funciona">Cómo funciona</a></li>
+            <li><a href="#funciones">Funciones</a></li>
+            <li><a href="#pantallas">La app</a></li>
+            <li><a href="#preguntas">Preguntas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Legal y contacto</h3>
+          <ul>
+            <li><a href="privacidad.html">Política de privacidad</a></li>
+            <li><a href="borrado.html">Borrado de datos</a></li>
+            <li><a href="mailto:diarrea@gmail.com">diarrea@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pie-final">
+        <span>© 2026 Gambitanet · VIGIA</span>
+        <span>VIGIA no está afiliada a Telegram ni a Google.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gambitanet.github.io/vigia-web/sitemap.xml
